@@ -1,0 +1,188 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --hud-obsidian: #03070c;
+    --hud-panel: rgba(6, 15, 26, 0.82);
+    --hud-cyan: #00f0ff;
+    --hud-blue: #0077ff;
+    --hud-amber: #ffb800;
+    --hud-crimson: #ff3b5c;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    background-color: #03070c;
+    color: #dff7ff;
+    font-family: "Rajdhani", sans-serif;
+    letter-spacing: 0.015em;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+.font-hud {
+  font-family: "Orbitron", sans-serif;
+}
+
+.font-ui {
+  font-family: "Rajdhani", sans-serif;
+}
+
+.font-mono-hud {
+  font-family: "Share Tech Mono", monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.hud-glow-text {
+  text-shadow: 0 0 12px rgba(0, 240, 255, 0.45);
+}
+
+.hud-glow-amber {
+  text-shadow: 0 0 12px rgba(255, 184, 0, 0.45);
+}
+
+.hud-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(0, 240, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 240, 255, 0.045) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.hud-scanlines {
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 240, 255, 0.028) 0px,
+    rgba(0, 240, 255, 0.028) 1px,
+    transparent 1px,
+    transparent 4px
+  );
+  pointer-events: none;
+}
+
+.hud-panel {
+  background: linear-gradient(180deg, rgba(7, 17, 29, 0.88) 0%, rgba(3, 8, 15, 0.92) 100%);
+  border: 1px solid rgba(0, 240, 255, 0.22);
+  box-shadow: inset 0 0 24px rgba(0, 119, 255, 0.06);
+}
+
+.hud-panel-amber {
+  background: linear-gradient(180deg, rgba(24, 17, 6, 0.72) 0%, rgba(10, 8, 4, 0.9) 100%);
+  border: 1px solid rgba(255, 184, 0, 0.35);
+}
+
+.hud-brackets {
+  position: relative;
+}
+
+.hud-brackets::before,
+.hud-brackets::after {
+  content: "";
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  pointer-events: none;
+}
+
+.hud-brackets::before {
+  top: -1px;
+  left: -1px;
+  border-top: 2px solid #00f0ff;
+  border-left: 2px solid #00f0ff;
+}
+
+.hud-brackets::after {
+  bottom: -1px;
+  right: -1px;
+  border-bottom: 2px solid #00f0ff;
+  border-right: 2px solid #00f0ff;
+}
+
+@keyframes spinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes spinReverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes scannerBeam {
+  0% {
+    transform: translateY(0%);
+    opacity: 0.95;
+  }
+  50% {
+    transform: translateY(100%);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(0%);
+    opacity: 0.95;
+  }
+}
+
+@keyframes reactorPulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.78;
+  }
+  50% {
+    transform: scale(1.045);
+    opacity: 1;
+  }
+}
+
+.animate-spin-slow {
+  animation: spinSlow 24s linear infinite;
+}
+
+.animate-spin-reverse {
+  animation: spinReverse 16s linear infinite;
+}
+
+.animate-reactor-pulse {
+  animation: reactorPulse 2.8s ease-in-out infinite;
+}
+
+.animate-scanner-beam {
+  animation: scannerBeam 2.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-spin-slow,
+  .animate-spin-reverse,
+  .animate-reactor-pulse,
+  .animate-scanner-beam {
+    animation: none;
+  }
+}
+
+/* Custom sleek HUD scrollbar */
+.hud-scroll::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+.hud-scroll::-webkit-scrollbar-track {
+  background: rgba(0, 240, 255, 0.03);
+}
+
+.hud-scroll::-webkit-scrollbar-thumb {
+  background: rgba(0, 240, 255, 0.28);
+}
+
+.hud-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 240, 255, 0.55);
+}
